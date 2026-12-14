@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Playwright 1.66 examples</title>
+</head>
+<body>
+  <h1>Checkout</h1>
+
+  <!-- locateOnlyVisible: the mobile menu is in the DOM but hidden on desktop. -->
+  <nav aria-label="Mobile menu" hidden>
+    <a href="/cart">Cart</a>
+  </nav>
+  <nav aria-label="Main menu">
+    <a href="/cart">Cart</a>
+  </nav>
+
+  <!-- A list where the first item is filtered out with display:none. -->
+  <ul aria-label="Shipping options">
+    <li style="display:none">Drone (unavailable)</li>
+    <li>Standard</li>
+    <li>Express</li>
+  </ul>
+
+  <form aria-label="Address">
+    <label for="email">Email</label>
+    <input id="email" type="email" required>
+
+    <label for="country">Country</label>
+    <select id="country">
+      <option value="in" label="India">IN</option>
+      <option value="us" label="United States">US</option>
+    </select>
+
+    <!-- A form-associated custom element with a real <label for>. -->
+    <label for="zip">ZIP code</label>
+    <zip-input id="zip"></zip-input>
+  </form>
+
+  <script>
+    customElements.define('zip-input', class extends HTMLElement {
+      static formAssociated = true;
+      constructor() {
+        super();
+        this.internals = this.attachInternals();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<input inputmode="numeric">';
+      }
+    });
+  </script>
+</body>
+</html>
