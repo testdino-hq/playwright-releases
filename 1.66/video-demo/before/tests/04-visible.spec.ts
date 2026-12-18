@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 test.use({ viewport: { width: 390, height: 844 }, actionTimeout: 5000 });
 
 test('open All Products from the phone menu', async ({ page }) => {
-  await page.goto('https://storedemo.testdino.com/');
+  await page.goto('/');
   await page.getByTestId('header-menu-icon').click();
   await page.getByText('All Products').first().click();
   await expect(page.getByTestId('all-products-results-count')).toHaveText('Showing 14 products');

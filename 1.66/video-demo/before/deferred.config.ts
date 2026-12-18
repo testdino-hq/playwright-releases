@@ -8,5 +8,6 @@ export default defineConfig({
   workers: 1,
   retries: 2,
   reporter: 'list',
-  use: { ...devices['Desktop Chrome'] },
+  // STORE_URL lets you point the demo at a local copy of the store.
+  use: { ...devices['Desktop Chrome'], baseURL: process.env.STORE_URL || 'https://storedemo.testdino.com' },
 });

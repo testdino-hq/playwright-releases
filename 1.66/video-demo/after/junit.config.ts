@@ -6,5 +6,6 @@ export default defineConfig({
   testDir: './tests',
   testMatch: /07-junit/,
   reporter: [['list'], ['junit', { outputFile: 'junit.xml', addFileAttribute: true, fileRoot: '.' }]],
-  use: { ...devices['Desktop Chrome'] },
+  // STORE_URL lets you point the demo at a local copy of the store.
+  use: { ...devices['Desktop Chrome'], baseURL: process.env.STORE_URL || 'https://storedemo.testdino.com' },
 });

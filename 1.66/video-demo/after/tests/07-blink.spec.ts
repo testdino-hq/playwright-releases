@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 // Also in Trace Viewer.
 
 test('Shop Now button looks right', async ({ page }) => {
-  await page.goto('https://storedemo.testdino.com/');
+  await page.goto('/');
   if (process.env.BUTTON_COLOR) {
     await page.addStyleTag({
       content: `[data-testid="hero-shop-now"] { background: ${process.env.BUTTON_COLOR} !important; }`,

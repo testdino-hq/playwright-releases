@@ -5,9 +5,9 @@ import { test, expect } from '@playwright/test';
 // The store stays in front while a helper tab opens the contact page behind it.
 
 test('newPage({ background }) does not steal focus', async ({ context, page }) => {
-  await page.goto('https://storedemo.testdino.com/');
+  await page.goto('/');
   const helper = await context.newPage({ background: true });
-  await helper.goto('https://storedemo.testdino.com/contact-us');
+  await helper.goto('/contact-us');
   await expect(helper.getByTestId('contact-us-first-name-input')).toBeVisible();
   await helper.close();
 });

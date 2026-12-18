@@ -4,6 +4,6 @@ import { test, expect } from '@playwright/test';
 // Run: npm run junit, then open junit.xml and compare the <testcase> lines.
 
 test('cart link is visible', async ({ page }) => {
-  await page.goto('https://storedemo.testdino.com/');
+  await page.goto('/');
   await expect(page.getByRole('link').first()).toBeVisible();
 });

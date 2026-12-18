@@ -10,5 +10,6 @@ export default defineConfig({
   retries: 2,
   retryStrategy: 'deferred',
   reporter: 'list',
-  use: { ...devices['Desktop Chrome'] },
+  // STORE_URL lets you point the demo at a local copy of the store.
+  use: { ...devices['Desktop Chrome'], baseURL: process.env.STORE_URL || 'https://storedemo.testdino.com' },
 });

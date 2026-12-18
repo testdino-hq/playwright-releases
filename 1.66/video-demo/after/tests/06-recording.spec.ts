@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 
 test('record adding the Dell laptop to the cart', async ({ page }, testInfo) => {
   await page.screencast.start({ path: testInfo.outputPath('add-to-cart.mp4') });
-  await page.goto('https://storedemo.testdino.com/products');
+  await page.goto('/products');
   await page.getByTestId('all-products-search-input').fill('Dell');
   await page.getByTestId('all-products-header').click();
   await page.getByTestId('add-to-cart-button').click();

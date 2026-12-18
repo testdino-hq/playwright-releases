@@ -6,5 +6,6 @@ export default defineConfig({
   testDir: './tests',
   testIgnore: /0[1-3]-/,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { ...devices['Desktop Chrome'] },
+  // STORE_URL lets you point the demo at a local copy of the store.
+  use: { ...devices['Desktop Chrome'], baseURL: process.env.STORE_URL || 'https://storedemo.testdino.com' },
 });

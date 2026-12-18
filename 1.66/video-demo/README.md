@@ -24,7 +24,7 @@ Run each command in `before/` and then in `after/`.
 
 | # | Chapter | Command | 1.65 (before) | 1.66 (after) |
 | --- | --- | --- | --- | --- |
-| 1 | Error-based retries | `npm run retries` | "crash" test: 3 tries, fails. Wrong laptop price: 3 tries | "crash" test passes on try 4 (flaky). Wrong price: 2 tries |
+| 1 | Error-based retries | `npm run retries` | network-drop test: 3 tries, fails. Wrong laptop price: 3 tries | network-drop test passes on try 4 (flaky). Wrong price: 2 tries |
 | 2 | Deferred retries | `npm run deferred` | checkout retries run before home, products, search, contact | the 4 quick tests run first, then the checkout retries |
 | 2 | Same, with a 12 s CI limit | `npm run deferred:ci` | 4 tests did not run | all 4 pass |
 | 3 | Project web servers | `npm run webserver` | local server boots for `production` | no server boots |
@@ -40,8 +40,9 @@ Run each command in `before/` and then in `after/`.
 
 Every test runs against the TestDino demo store, [storedemo.testdino.com](https://storedemo.testdino.com/).
 
-Chapter 1 fakes a browser crash by throwing `Target crashed`. Retry rules match on the error
-message, so it behaves like a real crash. Chapter 5 needs the Playwright Extension installed
+Chapter 1 cuts the network for the first 3 attempts with `page.route`, so the browser gets a
+real `net::ERR_CONNECTION_RESET`, like a busy CI machine. Set `STORE_URL` to run the demo against
+a local copy of the store. Chapter 5 needs the Playwright Extension installed
 in Chrome and a person to approve the connection, so it is not for CI.
 
 Results above were checked on Chromium 159 (1.65.2) and Chromium 160 (1.66.0).

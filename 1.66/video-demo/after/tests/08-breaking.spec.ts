@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 // The fixes are in after/tests/08-breaking-fixed.spec.ts.
 
 test('8.1 wait until the store shows 15 products', async ({ page }) => {
-  await page.goto('https://storedemo.testdino.com/products');
+  await page.goto('/products');
   // My check is wrong: the store has 14 products, not 15.
   // 1.65: an async check returns a Promise, a Promise counts as "true", so
   //       this passes at once and hides my mistake.
@@ -17,7 +17,7 @@ test('8.1 wait until the store shows 15 products', async ({ page }) => {
 });
 
 test('8.2 snapshot of the login email field', async ({ page }) => {
-  await page.goto('https://storedemo.testdino.com/login');
+  await page.goto('/login');
   const email = page.getByTestId('login-email-input');
   // The label already shows a * but the input isn't marked required yet.
   // Mark it required, like most real login forms.
