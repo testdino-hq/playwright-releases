@@ -1,0 +1,22 @@
+{
+  "name": "playwright-1-66-video-demo-before",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright 1.66 video demo, before side: @playwright/test 1.65.2.",
+  "type": "module",
+  "scripts": {
+    "retries": "playwright test -c retries.config.ts",
+    "deferred": "playwright test -c deferred.config.ts",
+    "deferred:ci": "playwright test -c deferred.config.ts --global-timeout=12000",
+    "webserver": "playwright test -c webserver.config.ts --project=production",
+    "webserver:local": "playwright test -c webserver.config.ts --project=local",
+    "visible": "playwright test 04-visible --headed",
+    "mp4": "playwright test 06-recording",
+    "breaking": "playwright test 08-breaking",
+    "junit": "playwright test -c junit.config.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
