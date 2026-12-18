@@ -10,7 +10,7 @@ or skip) and an `examples/` folder of commented specs. The specs are the documen
 
 | Version | Released | Notes | Examples |
 | --- | --- | --- | --- |
-| 1.66 | 10 Dec 2026 | [readme](./1.66/readme.md), [blog](https://testdino.com/blog/playwright-1-66-release) | [examples](./1.66/examples) |
+| 1.66 | 10 Dec 2026 | [readme](./1.66/readme.md), [blog](https://testdino.com/blog/playwright-1-66-release) | [examples](./1.66/examples), [video demo](./1.66/video-demo) |
 | 1.62 | 24 Jul 2026 | [readme](./1.62/readme.md) | [examples](./1.62/examples) |
 | 1.61 | 15 Jun 2026 | [readme](./1.61/README.md) | [tests](./1.61/tests) |
 | 1.60 | 11 May 2026 | [readme](./1.60/readme.md) | [examples](./1.60/examples) |

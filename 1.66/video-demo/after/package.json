@@ -1,0 +1,27 @@
+{
+  "name": "playwright-1-66-video-demo-after",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright 1.66 video demo, after side: @playwright/test 1.66.0.",
+  "type": "module",
+  "scripts": {
+    "retries": "playwright test -c retries.config.ts",
+    "deferred": "playwright test -c deferred.config.ts",
+    "deferred:ci": "playwright test -c deferred.config.ts --global-timeout=12000",
+    "webserver": "playwright test -c webserver.config.ts --project=production",
+    "webserver:local": "playwright test -c webserver.config.ts --project=local",
+    "visible": "playwright test 04-visible --headed",
+    "mp4": "playwright test 06-recording",
+    "breaking": "playwright test 08-breaking.spec",
+    "junit": "playwright test -c junit.config.ts",
+    "quick": "playwright test 07-quick-hits",
+    "blink:baseline": "playwright test 07-blink --update-snapshots",
+    "blink": "BUTTON_COLOR=#029f40 playwright test 07-blink",
+    "breaking:fixed": "playwright test 08-breaking-fixed",
+    "connect": "node scripts/connect-profile.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

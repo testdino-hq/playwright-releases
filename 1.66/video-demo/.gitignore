@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+junit.xml
+*.webm
+*.mp4
+tests/*-snapshots/

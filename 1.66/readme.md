@@ -8,6 +8,9 @@ Chromium. Every example in this folder runs against `@playwright/test@1.66.0`.
 Full write-up on the TestDino blog:
 [Playwright 1.66 release: error-based retries, deferred retries and project web servers](https://testdino.com/blog/playwright-1-66-release).
 
+Video demo code: [`video-demo/`](./video-demo) runs every chapter of the YouTube video on
+1.65 (`before/`) and 1.66 (`after/`) with the same command.
+
 ## Run
 
 ```bash
