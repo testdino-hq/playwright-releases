@@ -1,12 +1,15 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 // Chapter 6, BEFORE (1.65): page.screencast writes WebM through FFmpeg.
-// WebM does not open in QuickTime, so you convert it before sharing.
-// Run: npm run mp4, then open test-results/**/checkout.webm
+// QuickTime can't open WebM, so you convert it before you attach it to a bug.
+// Run: npm run mp4, then open test-results/06-recording-*/add-to-cart.webm
 
-test('record the store', async ({ page }, testInfo) => {
-  await page.screencast.start({ path: testInfo.outputPath('checkout.webm') });
-  await page.goto('https://storedemo.testdino.com/');
-  await page.getByRole('link').first().click();
+test('record adding the Dell laptop to the cart', async ({ page }, testInfo) => {
+  await page.screencast.start({ path: testInfo.outputPath('add-to-cart.webm') });
+  await page.goto('https://storedemo.testdino.com/products');
+  await page.getByTestId('all-products-search-input').fill('Dell');
+  await page.getByTestId('all-products-header').click();
+  await page.getByTestId('add-to-cart-button').click();
+  await expect(page.getByTestId('header-cart-count').first()).toHaveText('1');
   await page.screencast.stop();
 });

@@ -24,19 +24,21 @@ Run each command in `before/` and then in `after/`.
 
 | # | Chapter | Command | 1.65 (before) | 1.66 (after) |
 | --- | --- | --- | --- | --- |
-| 1 | Error-based retries | `npm run retries` | crash: 3 attempts, fails. Real bug: 3 attempts | crash: passes on attempt 4 (flaky). Real bug: 2 attempts |
-| 2 | Deferred retries | `npm run deferred` | A's retries run before B to E | B to E run first, then A's retries |
-| 2 | Same, with a CI time limit | `npm run deferred:ci` | B to E never run | B to E all pass |
+| 1 | Error-based retries | `npm run retries` | "crash" test: 3 tries, fails. Wrong laptop price: 3 tries | "crash" test passes on try 4 (flaky). Wrong price: 2 tries |
+| 2 | Deferred retries | `npm run deferred` | checkout retries run before home, products, search, contact | the 4 quick tests run first, then the checkout retries |
+| 2 | Same, with a 12 s CI limit | `npm run deferred:ci` | 4 tests did not run | all 4 pass |
 | 3 | Project web servers | `npm run webserver` | local server boots for `production` | no server boots |
 | 3 | | `npm run webserver:local` | server boots | server boots |
-| 4 | Visible-only locators | `npm run visible` | fails: hidden element counted | passes with `locateOnlyVisible` |
+| 4 | Visible-only locators | `npm run visible` | phone menu: clicks the hidden desktop link, times out | clicks the visible link, passes |
 | 5 | Connect to a real profile | `npm run connect` (after only) | | prints the URLs of the tabs you share |
-| 6 | MP4 recordings | `npm run mp4` | `checkout.webm` | `checkout.mp4`, opens in QuickTime |
+| 6 | MP4 recordings | `npm run mp4` | `add-to-cart.webm` | `add-to-cart.mp4`, opens in QuickTime |
 | 7 | JUnit file paths | `npm run junit` | `<testcase>` without `file` | `<testcase file="tests/07-junit.spec.ts">` |
-| 7 | Background pages, `getByLabel` | `npm run quick -- --headed` (after only) | | helper tab stays behind |
-| 7 | Blink mode | `npm run blink:baseline`, `npm run blink`, `npm run report` (after only) | | expected and actual alternate |
+| 7 | Background tabs | `npm run quick -- --headed` (after only) | | contact page opens behind the store |
+| 7 | Blink mode | `npm run blink:baseline`, `npm run blink`, `npm run report` (after only) | | old and new "Shop Now" button flip in place |
 | 8 | Breaking changes | `npm run breaking` | 3 passed, cookie path `/api/` | 8.1 and 8.2 fail, cookie path `/api` |
 | 8 | The fixes | `npm run breaking:fixed` (after only) | | 3 passed |
+
+Every test runs against the TestDino demo store, [storedemo.testdino.com](https://storedemo.testdino.com/).
 
 Chapter 1 fakes a browser crash by throwing `Target crashed`. Retry rules match on the error
 message, so it behaves like a real crash. Chapter 5 needs the Playwright Extension installed
