@@ -1,0 +1,32 @@
+{
+  "name": "playwright-1-66-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable, verified examples for Playwright 1.66: conditional retries, deferred retries, project web servers, locateOnlyVisible, MP4 screencasts.",
+  "keywords": [
+    "playwright",
+    "playwright 1.66",
+    "playwright retries",
+    "conditional retries",
+    "retryStrategy deferred",
+    "locateOnlyVisible",
+    "playwright webServer",
+    "e2e testing",
+    "test automation"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "retries": "playwright test 01-conditional-retries",
+    "deferred": "playwright test -c playwright.deferred.config.ts",
+    "visible": "playwright test 02-locate-only-visible",
+    "production": "playwright test --project=production",
+    "mp4": "playwright test 04-screencast-mp4",
+    "quick": "playwright test 05-quick-hits",
+    "breaking": "playwright test 06-breaking-changes",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
