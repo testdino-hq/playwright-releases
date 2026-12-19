@@ -15,7 +15,8 @@
 //   Both accept a URL-encoded `userDataDir` query parameter.
 import { chromium } from '@playwright/test';
 
-const browser = await chromium.connectOverCDP('extension://chrome', {
+// PW_BROWSER picks another target, such as a separate demo profile.
+const browser = await chromium.connectOverCDP(process.env.PW_BROWSER ?? 'extension://chrome', {
   timeout: 120_000,
 });
 const context = browser.contexts()[0];
